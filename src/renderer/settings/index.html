@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:"
+    />
+    <title>Yonder Preferences</title>
+    <link rel="stylesheet" href="settings.css" />
+  </head>
+  <body>
+    <header class="status" id="status" data-state="working">
+      <div class="status-text">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="status-line">Starting...</span>
+      </div>
+      <button type="button" class="button button-quiet" id="pause-toggle">Pause</button>
+    </header>
+
+    <main>
+      <form id="settings-form" novalidate>
+        <section class="group">
+          <h2>Rhythm</h2>
+
+          <label class="row" for="workMinutes">
+            <span class="row-text">
+              <span class="row-title">Work interval</span>
+              <span class="row-hint">How long you work before a break.</span>
+            </span>
+            <span class="field">
+              <input
+                type="number"
+                id="workMinutes"
+                name="workMinutes"
+                step="1"
+                inputmode="numeric"
+              />
+              <span class="unit">min</span>
+            </span>
+          </label>
+
+          <label class="row" for="microBreakSeconds">
+            <span class="row-text">
+              <span class="row-title">Short break</span>
+              <span class="row-hint">Look into the distance.</span>
+            </span>
+            <span class="field">
+              <input
+                type="number"
+                id="microBreakSeconds"
+                name="microBreakSeconds"
+                step="5"
+                inputmode="numeric"
+              />
+              <span class="unit">sec</span>
+            </span>
+          </label>
+
+          <label class="row" for="longBreakMinutes">
+            <span class="row-text">
+              <span class="row-title">Long break</span>
+              <span class="row-hint">Guided box breathing.</span>
+            </span>
+            <span class="field">
+              <input
+                type="number"
+                id="longBreakMinutes"
+                name="longBreakMinutes"
+                step="1"
+                inputmode="numeric"
+              />
+              <span class="unit">min</span>
+            </span>
+          </label>
+
+          <label class="row" for="longBreakEvery">
+            <span class="row-text">
+              <span class="row-title">Long break frequency</span>
+              <span class="row-hint">Every how many work intervals.</span>
+            </span>
+            <span class="field">
+              <input
+                type="number"
+                id="longBreakEvery"
+                name="longBreakEvery"
+                step="1"
+                inputmode="numeric"
+              />
+              <span class="unit">cycles</span>
+            </span>
+          </label>
+        </section>
+
+        <section class="group">
+          <h2>Skipping</h2>
+
+          <label class="row" for="allowSkip">
+            <span class="row-text">
+              <span class="row-title">Allow skipping a break</span>
+              <span class="row-hint" id="skip-shortcut-hint">With a keyboard shortcut.</span>
+            </span>
+            <span class="switch">
+              <input type="checkbox" id="allowSkip" name="allowSkip" role="switch" />
+              <span class="switch-track" aria-hidden="true"></span>
+            </span>
+          </label>
+
+          <label class="row" for="skipCooldownMinutes" id="cooldown-row">
+            <span class="row-text">
+              <span class="row-title">Time between skips</span>
+              <span class="row-hint"
+                >After a skip, the next breaks cannot be skipped for this long.</span
+              >
+            </span>
+            <span class="field">
+              <input
+                type="number"
+                id="skipCooldownMinutes"
+                name="skipCooldownMinutes"
+                step="5"
+                inputmode="numeric"
+              />
+              <span class="unit">min</span>
+            </span>
+          </label>
+        </section>
+
+        <section class="group">
+          <h2>System</h2>
+
+          <label class="row" for="launchAtLogin">
+            <span class="row-text">
+              <span class="row-title">Launch at login</span>
+              <span class="row-hint">Start quietly when you sign in.</span>
+            </span>
+            <span class="switch">
+              <input type="checkbox" id="launchAtLogin" name="launchAtLogin" role="switch" />
+              <span class="switch-track" aria-hidden="true"></span>
+            </span>
+          </label>
+        </section>
+      </form>
+    </main>
+
+    <footer class="footer">
+      <button type="button" class="button button-quiet" id="reset">Restore defaults</button>
+      <span class="saved" id="saved" aria-live="polite"></span>
+    </footer>
+
+    <script src="settings.js"></script>
+  </body>
+</html>
