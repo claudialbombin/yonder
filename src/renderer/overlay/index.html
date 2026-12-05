@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:"
+    />
+    <title>Yonder break</title>
+    <link rel="stylesheet" href="overlay.css" />
+  </head>
+  <body data-kind="micro">
+    <div class="backdrop" aria-hidden="true"></div>
+
+    <main class="stage">
+      <section class="micro" aria-live="polite">
+        <h1 class="headline">Look into the distance.</h1>
+        <p class="subline">Rest your eyes for a moment.</p>
+        <div class="ring" role="timer" aria-label="Time left in this break">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <circle class="ring-track" cx="32" cy="32" r="28" />
+            <circle class="ring-progress" cx="32" cy="32" r="28" />
+          </svg>
+          <span class="ring-value" id="micro-seconds">30</span>
+        </div>
+      </section>
+    </main>
+
+    <p class="skip-hint" id="skip-hint" hidden></p>
+
+    <script src="overlay.js"></script>
+  </body>
+</html>
