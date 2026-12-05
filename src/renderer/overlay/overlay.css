@@ -1,0 +1,186 @@
+:root {
+  --fade: 500ms;
+  --ink: #eef4f2;
+  --ink-soft: rgba(238, 244, 242, 0.7);
+  --ink-faint: rgba(238, 244, 242, 0.42);
+  --accent: #a9d6c9;
+  --accent-strong: #d6efe7;
+  --tint-light: rgba(16, 34, 40, 0.56);
+  --tint-solid: rgba(22, 42, 49, 0.9);
+  --font:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Ubuntu', 'Cantarell', 'Noto Sans',
+    'Helvetica Neue', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  cursor: default;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  opacity: 0;
+  transition: opacity var(--fade) ease-in-out;
+}
+
+body.visible {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------------ */
+/* Frosted backdrop                                                    */
+/* ------------------------------------------------------------------ */
+
+/*
+ * Where the window has native vibrancy (macOS) the desktop behind is
+ * already blurred by the system, so only a light tint is needed. Elsewhere
+ * a deeper, softly lit tint gives the same calm, frosted feeling.
+ */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 30% 25%, rgba(120, 170, 165, 0.22), transparent 70%),
+    radial-gradient(ellipse 60% 70% at 75% 80%, rgba(90, 130, 160, 0.2), transparent 70%),
+    var(--tint-solid);
+  backdrop-filter: blur(28px) saturate(115%);
+}
+
+body.has-vibrancy .backdrop {
+  background:
+    radial-gradient(ellipse 70% 60% at 30% 25%, rgba(120, 170, 165, 0.14), transparent 70%),
+    var(--tint-light);
+}
+
+/* ------------------------------------------------------------------ */
+/* Layout                                                              */
+/* ------------------------------------------------------------------ */
+
+.stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 6vh 6vw;
+  text-align: center;
+}
+
+.stage > section {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  transform: scale(0.985);
+  transition: transform calc(var(--fade) * 2) ease-out;
+}
+
+body.visible .stage > section {
+  transform: scale(1);
+}
+
+body[data-kind='micro'] .micro {
+  display: flex;
+}
+
+.headline {
+  margin: 0;
+  font-size: clamp(2rem, 4.2vw, 3.6rem);
+  font-weight: 300;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+}
+
+.subline {
+  margin: 1.1rem 0 0;
+  font-size: clamp(1rem, 1.5vw, 1.3rem);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* ------------------------------------------------------------------ */
+/* Micro-break countdown ring                                          */
+/* ------------------------------------------------------------------ */
+
+.ring {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  margin-top: 3rem;
+}
+
+.ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring circle {
+  fill: none;
+  stroke-width: 2.5;
+}
+
+.ring-track {
+  stroke: rgba(238, 244, 242, 0.14);
+}
+
+.ring-progress {
+  stroke: var(--accent);
+  stroke-linecap: round;
+  /* 2 * PI * 28 */
+  stroke-dasharray: 175.93;
+  stroke-dashoffset: 0;
+}
+
+.ring-value {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+/* ------------------------------------------------------------------ */
+/* Skip hint                                                           */
+/* ------------------------------------------------------------------ */
+
+.skip-hint {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 2rem;
+  margin: 0;
+  text-align: center;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-faint);
+}
+
+.skip-hint kbd {
+  font-family: inherit;
+  padding: 0.1em 0.45em;
+  border: 1px solid rgba(238, 244, 242, 0.22);
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .stage > section {
+    transition-duration: 1ms;
+  }
+}
