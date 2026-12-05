@@ -24,10 +24,20 @@
           <span class="ring-value" id="micro-seconds">30</span>
         </div>
       </section>
+
+      <section class="long">
+        <div class="breathing" id="breathing"></div>
+        <p class="phase-label" id="phase-label" aria-live="polite">Breathe in</p>
+        <p class="subline">Follow the square. In, hold, out, hold.</p>
+      </section>
     </main>
 
+    <p class="corner-timer" id="long-remaining" role="timer" aria-label="Time left in this break">
+      3:00
+    </p>
     <p class="skip-hint" id="skip-hint" hidden></p>
 
+    <script src="box-breathing.js"></script>
     <script src="overlay.js"></script>
   </body>
 </html>
