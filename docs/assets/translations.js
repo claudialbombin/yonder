@@ -12,6 +12,7 @@ window.TRANSLATIONS = {
     nav_features: 'Features',
     nav_download: 'Download',
     nav_github: 'GitHub',
+    nav_portfolio: 'Portfolio',
     lang_label: 'Language',
 
     hero_eyebrow: 'For long days at the screen',
@@ -91,6 +92,7 @@ window.TRANSLATIONS = {
 
     footer_license: 'Released under the MIT License.',
     footer_source: 'Source code on GitHub',
+    footer_portfolio: '← Back to my portfolio',
     footer_rest: 'Now, look out of the window for a moment.',
   },
 
@@ -103,6 +105,7 @@ window.TRANSLATIONS = {
     nav_features: 'Funciones',
     nav_download: 'Descargar',
     nav_github: 'GitHub',
+    nav_portfolio: 'Portafolio',
     lang_label: 'Idioma',
 
     hero_eyebrow: 'Para los días largos frente a la pantalla',
@@ -184,6 +187,7 @@ window.TRANSLATIONS = {
 
     footer_license: 'Publicada bajo la licencia MIT.',
     footer_source: 'Código fuente en GitHub',
+    footer_portfolio: '← Volver a mi portafolio',
     footer_rest: 'Ahora, mira por la ventana un momento.',
   },
 };
