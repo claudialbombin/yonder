@@ -1,0 +1,89 @@
+appId: io.github.yonder
+productName: Yonder
+copyright: Copyright (c) 2026 Yonder contributors
+
+directories:
+  output: dist
+  buildResources: build
+
+files:
+  - src/**/*
+  - package.json
+  - LICENSE
+
+# Tray icons are read from disk at runtime, outside the app archive.
+extraResources:
+  - from: build/tray
+    to: tray
+    filter:
+      - '*.png'
+
+# Release asset names carry no version, so the website and the README can
+# link to releases/latest/download/<name> and always get the newest build.
+publish:
+  provider: github
+  releaseType: release
+
+mac:
+  category: public.app-category.healthcare-fitness
+  icon: build/icon.icns
+  target:
+    - target: dmg
+      arch:
+        - universal
+  artifactName: Yonder-mac-universal.${ext}
+  # Lives in the menu bar only, without a Dock icon.
+  extendInfo:
+    LSUIElement: true
+  # Ad-hoc signature only (Apple Silicon refuses to run unsigned code). Not
+  # signed with a developer certificate or notarized in v1; the README
+  # explains the first-launch steps.
+  identity: '-'
+  hardenedRuntime: false
+
+dmg:
+  title: Yonder
+  artifactName: Yonder-mac-universal.${ext}
+
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: Yonder-windows-x64-setup.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: false
+  createStartMenuShortcut: true
+  shortcutName: Yonder
+
+linux:
+  icon: build/icon.png
+  category: Utility
+  executableName: yonder
+  synopsis: Timed breaks to rest your eyes
+  description: Yonder lives in the tray and pauses your screen on a schedule so your eyes can rest.
+  maintainer: Yonder contributors <noreply@github.com>
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
+    - target: rpm
+      arch:
+        - x64
+
+appImage:
+  artifactName: Yonder-linux-x86_64.${ext}
+
+deb:
+  artifactName: Yonder-linux-amd64.${ext}
+
+rpm:
+  artifactName: Yonder-linux-x86_64.${ext}
