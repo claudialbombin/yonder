@@ -119,6 +119,18 @@ p {
   height: 68px;
 }
 
+.home {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 400ms var(--ease);
+}
+
+.home:hover {
+  color: var(--ink);
+}
+
 .brand {
   display: flex;
   align-items: center;
@@ -631,6 +643,10 @@ p {
 @media (max-width: 720px) {
   .nav {
     display: none;
+  }
+
+  .header-inner {
+    gap: 18px;
   }
 
   .lang {
