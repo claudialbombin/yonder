@@ -12,21 +12,37 @@
   const els = {
     seconds: document.getElementById('micro-seconds'),
     ring: document.querySelector('.ring-progress'),
+    breathing: document.getElementById('breathing'),
+    phaseLabel: document.getElementById('phase-label'),
+    longRemaining: document.getElementById('long-remaining'),
     skipHint: document.getElementById('skip-hint'),
   };
 
   let endsAt = 0;
   let durationMs = 1;
+  let kind = 'micro';
   let frame = null;
+  let breathing = null;
   let hideTimer = null;
 
   if (api && api.vibrancy) body.classList.add('has-vibrancy');
 
+  function formatClock(ms) {
+    const total = Math.ceil(ms / 1000);
+    const minutes = Math.floor(total / 60);
+    const seconds = total % 60;
+    return `${minutes}:${String(seconds).padStart(2, '0')}`;
+  }
+
   function renderTime() {
     const remaining = Math.max(0, endsAt - Date.now());
-    els.seconds.textContent = String(Math.ceil(remaining / 1000));
-    const done = 1 - remaining / durationMs;
-    els.ring.style.strokeDashoffset = String(RING_LENGTH * Math.min(1, Math.max(0, done)));
+    if (kind === 'micro') {
+      els.seconds.textContent = String(Math.ceil(remaining / 1000));
+      const done = 1 - remaining / durationMs;
+      els.ring.style.strokeDashoffset = String(RING_LENGTH * Math.min(1, Math.max(0, done)));
+    } else {
+      els.longRemaining.textContent = formatClock(remaining);
+    }
   }
 
   function loop() {
@@ -47,11 +63,33 @@
     els.skipHint.hidden = false;
   }
 
+  function stopBreathing() {
+    if (breathing) breathing.destroy();
+    breathing = null;
+  }
+
+  function startBreathing(elapsedMs) {
+    stopBreathing();
+    const { BoxBreathing } = window.BoxBreathing;
+    breathing = new BoxBreathing(els.breathing, {
+      labelEl: els.phaseLabel,
+      now: () => Date.now(),
+    });
+    breathing.start(Date.now() - elapsedMs);
+  }
+
   function show(payload) {
     clearTimeout(hideTimer);
+    kind = payload.kind === 'long' ? 'long' : 'micro';
     durationMs = Math.max(1, payload.durationMs);
     endsAt = Date.now() + payload.remainingMs;
-    body.dataset.kind = 'micro';
+    body.dataset.kind = kind;
+
+    if (kind === 'long') {
+      startBreathing(payload.durationMs - payload.remainingMs);
+    } else {
+      stopBreathing();
+    }
 
     setSkipHint(payload.canSkip, payload.skipShortcutLabel);
     renderTime();
@@ -70,6 +108,7 @@
       () => {
         if (frame !== null) cancelAnimationFrame(frame);
         frame = null;
+        stopBreathing();
       },
       (api && api.fadeMs) || 500,
     );
@@ -81,10 +120,12 @@
     api.onHide(hide);
   } else {
     // Opened directly in a browser: show a sample so the page can be styled.
+    const sample = new URLSearchParams(window.location.search).get('kind') || 'micro';
+    const ms = sample === 'long' ? 180000 : 30000;
     show({
-      kind: 'micro',
-      durationMs: 30000,
-      remainingMs: 30000,
+      kind: sample,
+      durationMs: ms,
+      remainingMs: ms,
       canSkip: true,
       skipShortcutLabel: 'Ctrl+Alt+Shift+S',
     });
