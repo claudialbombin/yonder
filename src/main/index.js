@@ -107,6 +107,11 @@ function watchPower() {
 // Settings
 // -------------------------------------------------------------------
 
+function quit() {
+  overlay.dispose();
+  app.quit();
+}
+
 function registerIpc() {
   ipcMain.handle(IPC.SETTINGS_GET, () => store.get());
   ipcMain.handle(IPC.SETTINGS_SAVE, (_event, partial) => store.save(partial));
@@ -116,6 +121,7 @@ function registerIpc() {
     engine.togglePause();
     return statusFor(engine.snapshot());
   });
+  ipcMain.handle(IPC.QUIT, () => quit());
 }
 
 function applySettings(settings) {
@@ -128,11 +134,6 @@ function applySettings(settings) {
 // -------------------------------------------------------------------
 // Startup and shutdown
 // -------------------------------------------------------------------
-
-function quit() {
-  overlay.dispose();
-  app.quit();
-}
 
 /** Load settings, then bring up the engine, the overlay and the tray. */
 function start() {
@@ -177,9 +178,17 @@ if (!app.requestSingleInstanceLock()) {
   app.setAppUserModelId(APP_ID);
 
   app.on('second-instance', () => openSettingsWindow());
+  // On macOS, opening the app again from Finder, Launchpad or Spotlight while
+  // it is already running lands here: show the preferences, which is where
+  // it can also be quit if the menu bar icon is out of sight.
+  app.on('activate', () => openSettingsWindow());
 
   // A tray app keeps running with no windows open.
   app.on('window-all-closed', () => {});
+
+  // Breaks block window closing, so take the overlay down before quitting
+  // by any route, Cmd+Q included.
+  app.on('before-quit', () => overlay && overlay.dispose());
 
   app.on('will-quit', () => {
     clearInterval(tickTimer);

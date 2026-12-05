@@ -85,6 +85,8 @@ From the tray menu you can:
 - open **Preferences** (macOS) or **Settings** (Windows and Linux),
 - quit.
 
+If the menu bar is crowded, macOS may hide the icon (behind the notch, for example). Opening Yonder again from Applications, Launchpad or Spotlight brings up its preferences, which have a **Quit Yonder** button; while they are open Yonder also shows a Dock icon and quits with <kbd>Cmd</kbd>+<kbd>Q</kbd>.
+
 During a break, if skipping is enabled and not cooling down, press <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> on macOS or <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> on Windows and Linux to skip it. The shortcut is shown at the bottom of the screen whenever it is available.
 
 ## Building from source

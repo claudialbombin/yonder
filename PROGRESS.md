@@ -11,6 +11,7 @@ One line per completed step, newest last.
 - Step 6, README: full README with install notes per OS, build steps and settings reference (#7)
 - Step 7, GitHub Pages site: calm landing page in docs/ with live breathing demo, OS-aware downloads and EN/ES toggle (#8)
 - Step 8, QA and polish: workflow actions moved off the deprecated Node 20 runtime; tests, lint, start and dist checked (#9)
+- Follow-up, 1.0.1: a Quit button in the preferences, a Dock icon while they are open, and reopening the app brings them up, for when the menu bar icon is hidden (#10)
 
 ## Summary
 

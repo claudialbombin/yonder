@@ -56,6 +56,7 @@ const IPC = Object.freeze({
   STATUS_GET: 'status:get',
   STATUS_CHANGED: 'status:changed',
   TOGGLE_PAUSE: 'timer:toggle-pause',
+  QUIT: 'app:quit',
 });
 
 module.exports = {

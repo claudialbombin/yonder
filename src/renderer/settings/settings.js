@@ -8,6 +8,7 @@
   const savedNote = document.getElementById('saved');
   const resetButton = document.getElementById('reset');
   const pauseButton = document.getElementById('pause-toggle');
+  const quitButton = document.getElementById('quit');
   const statusBox = document.getElementById('status');
   const statusLine = document.getElementById('status-line');
   const cooldownRow = document.getElementById('cooldown-row');
@@ -94,6 +95,10 @@
   pauseButton.addEventListener('click', async () => {
     renderStatus(await api.togglePause());
   });
+
+  // The menu bar icon can end up hidden behind a crowded menu bar or the
+  // notch, so quitting is possible from here too.
+  quitButton.addEventListener('click', () => api.quit());
 
   api.onSettingsChanged(fill);
   api.onStatusChanged(renderStatus);
