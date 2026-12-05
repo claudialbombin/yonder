@@ -48,11 +48,16 @@ function openSettingsWindow() {
 
   win.once('ready-to-show', () => {
     win.show();
+    // While the preferences are open, Yonder gets a Dock icon and a Cmd+Q
+    // like any other app; it goes back to living only in the menu bar
+    // when they close.
+    if (process.platform === 'darwin' && app.dock) app.dock.show();
     if (process.platform === 'darwin') app.focus({ steal: true });
     win.focus();
   });
   win.on('closed', () => {
     win = null;
+    if (process.platform === 'darwin' && app.dock) app.dock.hide();
   });
 
   win.loadFile(SETTINGS_HTML);
