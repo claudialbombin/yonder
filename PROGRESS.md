@@ -9,4 +9,11 @@ One line per completed step, newest last.
 - Step 4, Tray icon and settings window: tray menu with pause and break now, preferences window, persisted settings, launch at login (#5)
 - Step 5, Packaging and installers: electron-builder config for dmg, nsis, AppImage, deb and rpm, app icons, CI build matrix (#6)
 - Step 6, README: full README with install notes per OS, build steps and settings reference (#7)
-- Step 7, GitHub Pages site: calm landing page in docs/ with live breathing demo, OS-aware downloads and EN/ES toggle; README landed in #7 (#8)
+- Step 7, GitHub Pages site: calm landing page in docs/ with live breathing demo, OS-aware downloads and EN/ES toggle (#8)
+- Step 8, QA and polish: workflow actions moved off the deprecated Node 20 runtime; tests, lint, start and dist checked (#9)
+
+## Summary
+
+All nine steps are merged. Yonder runs from the tray or menu bar, pauses the screen for 30 seconds after every 50 minutes of work, and turns every fourth break into three minutes of guided box breathing. Sleep and the lock screen do not count as work time, and every timing can be changed in the preferences. The 57 unit tests pass, and lint and formatting are clean. CI builds the macOS universal dmg, the Windows installer, and the Linux AppImage, deb and rpm. A `v*` tag publishes them as a release. The README covers installing on each OS and building from source, and the site in `docs/` is served by GitHub Pages with an EN/ES switch.
+
+Not yet verified by hand: the Windows and Linux builds were produced but not run on a real machine, and launch at login was only checked on macOS. To see a break quickly, start the app with `YONDER_WORK_SECONDS=10 npm start`.
