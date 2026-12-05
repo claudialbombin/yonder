@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+out/
+
+# Logs and coverage
+npm-debug.log*
+coverage/
+
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local process tooling, kept out of the repository on purpose
+/CLAU?E.md
+/scripts/paced_commit.sh
+/scripts/check_no_ai_mentions.sh
+/scripts/wait_until_window.sh
+/.github/PULL_REQUEST_TEMPLATE.md
