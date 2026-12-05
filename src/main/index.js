@@ -1,25 +1,25 @@
-const { app, globalShortcut, powerMonitor } = require('electron');
-const {
-  APP_ID,
-  DEFAULT_SETTINGS,
-  SKIP_SHORTCUT,
-  STATES,
-  TICK_INTERVAL_MS,
-} = require('../shared/constants');
+const { app, globalShortcut, ipcMain, powerMonitor } = require('electron');
+const { APP_ID, IPC, SKIP_SHORTCUT, STATES, TICK_INTERVAL_MS } = require('../shared/constants');
 const { TimerEngine } = require('./timer-engine');
 const { OverlayManager } = require('./overlay-window');
+const { SettingsStore } = require('./settings-store');
+const { AppTray, statusLine } = require('./tray');
+const { openSettingsWindow, getSettingsWindow } = require('./settings-window');
+const { setLaunchAtLogin, getLaunchAtLogin, launchedHidden } = require('./login-item');
 
 const isMac = process.platform === 'darwin';
 const SKIP_LABEL = isMac ? '⌘⌥⇧S' : 'Ctrl+Alt+Shift+S';
 
 let engine;
+let store;
+let tray;
 let overlay;
 let tickTimer;
 let skipShortcutRegistered = false;
 
 /**
  * For manual testing: YONDER_WORK_SECONDS=20 npm start shortens the work
- * interval without touching anything else.
+ * interval without touching the saved settings.
  */
 function engineSettings(settings) {
   const override = Number(process.env.YONDER_WORK_SECONDS);
@@ -29,7 +29,24 @@ function engineSettings(settings) {
   return settings;
 }
 
-// Skip shortcut: registered only while a break is on screen.
+function statusFor(snap) {
+  return {
+    line: statusLine(snap),
+    paused: snap.paused,
+    onBreak: snap.state !== STATES.WORKING,
+  };
+}
+
+function broadcastStatus(snap) {
+  if (tray) tray.update(snap);
+  const win = getSettingsWindow();
+  if (win) win.webContents.send(IPC.STATUS_CHANGED, statusFor(snap));
+}
+
+// -------------------------------------------------------------------
+// Skip shortcut: registered only while a break is on screen
+// -------------------------------------------------------------------
+
 function setSkipShortcut(enabled) {
   if (enabled && !skipShortcutRegistered) {
     skipShortcutRegistered = globalShortcut.register(SKIP_SHORTCUT, () => engine.skipBreak());
@@ -39,6 +56,10 @@ function setSkipShortcut(enabled) {
     skipShortcutRegistered = false;
   }
 }
+
+// -------------------------------------------------------------------
+// Engine wiring
+// -------------------------------------------------------------------
 
 function onBreakStart(snap) {
   overlay.show({
@@ -56,15 +77,25 @@ function onBreakEnd() {
   overlay.hide();
 }
 
-function start() {
-  overlay = new OverlayManager();
+function onChange(snap) {
+  broadcastStatus(snap);
+  if (overlay.visible && snap.state !== STATES.WORKING) {
+    overlay.update({ canSkip: snap.canSkip, skipShortcutLabel: SKIP_LABEL });
+    setSkipShortcut(snap.canSkip);
+  }
+}
 
-  engine = new TimerEngine({ settings: engineSettings(DEFAULT_SETTINGS) });
+function createEngine(settings) {
+  engine = new TimerEngine({ settings: engineSettings(settings) });
   engine.on('break-start', onBreakStart);
   engine.on('break-end', onBreakEnd);
+  engine.on('change', onChange);
+  engine.on('tick', (snap) => tray && tray.update(snap));
   engine.start();
   tickTimer = setInterval(() => engine.tick(), TICK_INTERVAL_MS);
+}
 
+function watchPower() {
   // Time asleep or on the lock screen is not work time.
   powerMonitor.on('suspend', () => engine.suspend('sleep'));
   powerMonitor.on('resume', () => engine.wake('sleep'));
@@ -72,18 +103,88 @@ function start() {
   powerMonitor.on('unlock-screen', () => engine.wake('lock-screen'));
 }
 
+// -------------------------------------------------------------------
+// Settings
+// -------------------------------------------------------------------
+
+function registerIpc() {
+  ipcMain.handle(IPC.SETTINGS_GET, () => store.get());
+  ipcMain.handle(IPC.SETTINGS_SAVE, (_event, partial) => store.save(partial));
+  ipcMain.handle(IPC.SETTINGS_RESET, () => store.reset());
+  ipcMain.handle(IPC.STATUS_GET, () => statusFor(engine.snapshot()));
+  ipcMain.handle(IPC.TOGGLE_PAUSE, () => {
+    engine.togglePause();
+    return statusFor(engine.snapshot());
+  });
+}
+
+function applySettings(settings) {
+  engine.updateSettings(engineSettings(settings));
+  if (settings.launchAtLogin !== getLaunchAtLogin()) setLaunchAtLogin(settings.launchAtLogin);
+  const win = getSettingsWindow();
+  if (win) win.webContents.send(IPC.SETTINGS_CHANGED, settings);
+}
+
+// -------------------------------------------------------------------
+// Startup and shutdown
+// -------------------------------------------------------------------
+
+function quit() {
+  overlay.dispose();
+  app.quit();
+}
+
+/** Load settings, then bring up the engine, the overlay and the tray. */
+function start() {
+  if (isMac && app.dock) app.dock.hide();
+
+  store = new SettingsStore({ dir: app.getPath('userData') });
+  const settings = store.load();
+  const firstRun = store.isFirstRun;
+  if (firstRun) store.save({});
+  // The OS setting is the truth: the user may have removed the login
+  // item by hand.
+  if (!firstRun && settings.launchAtLogin !== getLaunchAtLogin()) {
+    settings.launchAtLogin = getLaunchAtLogin();
+    store.save({ launchAtLogin: settings.launchAtLogin });
+  }
+  store.on('change', applySettings);
+
+  overlay = new OverlayManager();
+  createEngine(settings);
+  watchPower();
+  registerIpc();
+
+  tray = new AppTray({
+    onTogglePause: () => engine.togglePause(),
+    onBreakNow: () => engine.startBreakNow(),
+    onRestartWork: () => engine.restartWork(),
+    onOpenSettings: () => openSettingsWindow(),
+    onQuit: quit,
+  });
+  tray.update(engine.snapshot());
+
+  // On the very first run, show the preferences so it is obvious the app
+  // is running, since it otherwise only lives in the tray.
+  if (firstRun && !launchedHidden()) openSettingsWindow();
+}
+
+// Only one copy of the app should ever run; a second launch opens the
+// preferences of the first one instead.
 if (!app.requestSingleInstanceLock()) {
   app.quit();
 } else {
   app.setAppUserModelId(APP_ID);
 
-  // Keep running between breaks, when no window is open.
+  app.on('second-instance', () => openSettingsWindow());
+
+  // A tray app keeps running with no windows open.
   app.on('window-all-closed', () => {});
 
   app.on('will-quit', () => {
     clearInterval(tickTimer);
     globalShortcut.unregisterAll();
-    if (overlay) overlay.dispose();
+    if (tray) tray.destroy();
   });
 
   app.whenReady().then(start);
