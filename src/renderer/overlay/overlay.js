@@ -35,7 +35,8 @@
   }
 
   function renderTime() {
-    const remaining = Math.max(0, endsAt - Date.now());
+    // Before the countdown starts (during the fade-in) hold the full time.
+    const remaining = Math.min(durationMs, Math.max(0, endsAt - Date.now()));
     if (kind === 'micro') {
       els.seconds.textContent = String(Math.ceil(remaining / 1000));
       const done = 1 - remaining / durationMs;
@@ -86,7 +87,7 @@
     body.dataset.kind = kind;
 
     if (kind === 'long') {
-      startBreathing(payload.durationMs - payload.remainingMs);
+      startBreathing(Math.max(0, payload.durationMs - payload.remainingMs));
     } else {
       stopBreathing();
     }
