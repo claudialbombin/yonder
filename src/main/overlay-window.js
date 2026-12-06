@@ -31,16 +31,21 @@ function easeInOut(x) {
 /**
  * Owns the full-screen break windows, one per connected display.
  *
- * Usage: `show(payload)` when a break starts, `update(partial)` when
- * something the page displays changes (e.g. skipping becomes available),
- * `hide()` when it ends. The windows cannot be closed by the user; they are
- * only destroyed here.
+ * Usage: `show(payload, { onClockStart })` when a break starts,
+ * `update(partial)` when something the page displays changes (e.g. skipping
+ * becomes available), `hide()` when it ends. The windows cannot be closed by
+ * the user; they are only destroyed here.
+ *
+ * The break's countdown starts once the first window has finished fading
+ * in, not when `show()` is called, so loading the page never eats into the
+ * break. `onClockStart` is called at that moment.
  */
 class OverlayManager {
   constructor() {
     this.windows = new Map(); // display id -> BrowserWindow
     this.closing = new Set(); // windows fading out after a break
     this.payload = null;
+    this.onClockStart = null;
     this.timers = new Set();
     this.onDisplayAdded = (_event, display) => this._createFor(display);
     this.onDisplayRemoved = (_event, display) => this._destroyFor(display.id);
@@ -61,10 +66,14 @@ class OverlayManager {
    * @param {number} payload.remainingMs time left right now
    * @param {boolean} payload.canSkip
    * @param {string} payload.skipShortcutLabel
+   * @param {object} [options]
+   * @param {Function} [options.onClockStart] called when the countdown starts
    */
-  show(payload) {
+  show(payload, { onClockStart } = {}) {
     this._destroyAll();
-    this.payload = { ...payload, endsAt: Date.now() + payload.remainingMs };
+    // endsAt stays null until the first window is on screen.
+    this.payload = { ...payload, endsAt: null };
+    this.onClockStart = onClockStart || null;
 
     screen.getAllDisplays().forEach((display) => this._createFor(display));
     screen.on('display-added', this.onDisplayAdded);
@@ -81,6 +90,7 @@ class OverlayManager {
   hide() {
     if (!this.payload) return;
     this.payload = null;
+    this.onClockStart = null;
     this._unwatchDisplays();
     this._send(IPC.OVERLAY_HIDE);
 
@@ -101,6 +111,7 @@ class OverlayManager {
   /** Close everything immediately, e.g. when the app quits. */
   dispose() {
     this.payload = null;
+    this.onClockStart = null;
     this._unwatchDisplays();
     this._destroyAll();
   }
@@ -110,6 +121,19 @@ class OverlayManager {
   _rendererPayload() {
     const { endsAt, ...rest } = this.payload;
     return { ...rest, remainingMs: Math.max(0, endsAt - Date.now()) };
+  }
+
+  /**
+   * The first window to appear fixes when the countdown starts: right after
+   * its fade-in. Until then the page holds the full duration.
+   */
+  _startClockOnce() {
+    if (this.payload.endsAt !== null) return;
+    const startsAt = Date.now() + FADE_MS;
+    this.payload.endsAt = startsAt + this.payload.remainingMs;
+    const callback = this.onClockStart;
+    this.onClockStart = null;
+    if (callback) this._later(callback, FADE_MS);
   }
 
   _createFor(display) {
@@ -173,6 +197,7 @@ class OverlayManager {
 
     win.webContents.once('did-finish-load', () => {
       if (!this.payload || win.isDestroyed()) return;
+      this._startClockOnce();
       win.webContents.send(IPC.OVERLAY_SHOW, this._rendererPayload());
       if (canFadeWindow) win.setOpacity(0);
       if (isPrimary) {
