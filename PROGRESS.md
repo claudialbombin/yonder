@@ -12,6 +12,7 @@ One line per completed step, newest last.
 - Step 7, GitHub Pages site: calm landing page in docs/ with live breathing demo, OS-aware downloads and EN/ES toggle (#8)
 - Step 8, QA and polish: workflow actions moved off the deprecated Node 20 runtime; tests, lint, start and dist checked (#9)
 - Follow-up, 1.0.1: a Quit button in the preferences, a Dock icon while they are open, and reopening the app brings them up, for when the menu bar icon is hidden (#10)
+- Follow-up, 1.0.2: a value typed in the preferences is kept when the window closes (#14), and a break's time starts once it is fully on screen (#15)
 
 ## Summary
 

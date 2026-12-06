@@ -62,13 +62,17 @@ function setSkipShortcut(enabled) {
 // -------------------------------------------------------------------
 
 function onBreakStart(snap) {
-  overlay.show({
-    kind: snap.state === STATES.LONG_BREAK ? 'long' : 'micro',
-    durationMs: snap.durationMs,
-    remainingMs: snap.remainingMs,
-    canSkip: snap.canSkip,
-    skipShortcutLabel: SKIP_LABEL,
-  });
+  overlay.show(
+    {
+      kind: snap.state === STATES.LONG_BREAK ? 'long' : 'micro',
+      durationMs: snap.durationMs,
+      remainingMs: snap.remainingMs,
+      canSkip: snap.canSkip,
+      skipShortcutLabel: SKIP_LABEL,
+    },
+    // The break's time runs from the moment it is fully on screen.
+    { onClockStart: () => engine.startBreakClock() },
+  );
   setSkipShortcut(snap.canSkip);
 }
 
@@ -86,7 +90,7 @@ function onChange(snap) {
 }
 
 function createEngine(settings) {
-  engine = new TimerEngine({ settings: engineSettings(settings) });
+  engine = new TimerEngine({ settings: engineSettings(settings), holdBreakClock: true });
   engine.on('break-start', onBreakStart);
   engine.on('break-end', onBreakEnd);
   engine.on('change', onChange);

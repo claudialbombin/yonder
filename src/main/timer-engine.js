@@ -1,5 +1,10 @@
 const { EventEmitter } = require('events');
-const { STATES, DEFAULT_SETTINGS, MAX_TICK_GAP_MS } = require('../shared/constants');
+const {
+  STATES,
+  DEFAULT_SETTINGS,
+  MAX_TICK_GAP_MS,
+  BREAK_CLOCK_GRACE_MS,
+} = require('../shared/constants');
 
 const MINUTE = 60 * 1000;
 const SECOND = 1000;
@@ -19,6 +24,11 @@ const SECOND = 1000;
  *   between two ticks is treated as sleep and not counted either.
  * - Break time is wall-clock time. Being away from the screen during a
  *   break is exactly what a break is for, so sleep or lock still counts.
+ * - With `holdBreakClock`, a break's time only starts once
+ *   `startBreakClock()` reports that the break is actually on screen, so
+ *   the time it takes to bring it up is not taken out of the break. If that
+ *   report never comes, the clock starts on its own after
+ *   `breakClockGraceMs`, so a break can never get stuck.
  *
  * Events:
  * - `change` (snapshot): any change of state, pause, suspension or settings
@@ -28,10 +38,18 @@ const SECOND = 1000;
  *   `completed` or `skipped`
  */
 class TimerEngine extends EventEmitter {
-  constructor({ settings = {}, now = () => Date.now(), maxTickGapMs = MAX_TICK_GAP_MS } = {}) {
+  constructor({
+    settings = {},
+    now = () => Date.now(),
+    maxTickGapMs = MAX_TICK_GAP_MS,
+    holdBreakClock = false,
+    breakClockGraceMs = BREAK_CLOCK_GRACE_MS,
+  } = {}) {
     super();
     this.now = now;
     this.maxTickGapMs = maxTickGapMs;
+    this.holdBreakClock = holdBreakClock;
+    this.breakClockGraceMs = breakClockGraceMs;
     this.settings = { ...DEFAULT_SETTINGS, ...settings };
 
     this.state = STATES.WORKING;
@@ -43,6 +61,8 @@ class TimerEngine extends EventEmitter {
     this.suspendReasons = new Set();
     this.lastTickAt = null;
     this.lastSkipAt = null;
+    this.breakClockRunning = true;
+    this.breakStartedAt = null;
   }
 
   // ---------------------------------------------------------------------
@@ -138,6 +158,8 @@ class TimerEngine extends EventEmitter {
     this.state = STATES.WORKING;
     this.cycle = 0;
     this.elapsedMs = 0;
+    this.breakClockRunning = true;
+    this.breakStartedAt = null;
     this.lastTickAt = this.running ? this.now() : null;
     if (wasBreak) this.emit('break-end', { reason: 'reset', snapshot: this.snapshot() });
     this._emitChange();
@@ -164,7 +186,11 @@ class TimerEngine extends EventEmitter {
     this.lastTickAt = now;
 
     if (this.isBreak()) {
-      this.elapsedMs += delta;
+      if (!this.breakClockRunning && now - this.breakStartedAt >= this.breakClockGraceMs) {
+        this.breakClockRunning = true;
+      } else if (this.breakClockRunning) {
+        this.elapsedMs += delta;
+      }
     } else if (!this.paused && !this.suspended && delta <= this.maxTickGapMs) {
       this.elapsedMs += delta;
     }
@@ -214,6 +240,15 @@ class TimerEngine extends EventEmitter {
     if (this.isBreak()) return true;
     if (this.paused) this.paused = false;
     this._startBreak();
+    return true;
+  }
+
+  /** The break is now on screen: start counting its time from here. */
+  startBreakClock() {
+    if (!this.isBreak() || this.breakClockRunning) return false;
+    this.breakClockRunning = true;
+    this.lastTickAt = this.running ? this.now() : null;
+    this._emitChange();
     return true;
   }
 
@@ -275,6 +310,8 @@ class TimerEngine extends EventEmitter {
     const every = Math.max(1, Math.round(this.settings.longBreakEvery));
     this.state = this.cycle % every === 0 ? STATES.LONG_BREAK : STATES.MICRO_BREAK;
     this.elapsedMs = 0;
+    this.breakClockRunning = !this.holdBreakClock;
+    this.breakStartedAt = this.now();
     const snap = this.snapshot();
     this.emit('break-start', snap);
     this._emitChange();
@@ -283,6 +320,8 @@ class TimerEngine extends EventEmitter {
   _endBreak(reason) {
     if (this.state === STATES.LONG_BREAK) this.cycle = 0;
     this.state = STATES.WORKING;
+    this.breakClockRunning = true;
+    this.breakStartedAt = null;
     this.elapsedMs = 0;
     this.emit('break-end', { reason, snapshot: this.snapshot() });
     this._emitChange();
