@@ -413,6 +413,81 @@ describe('restarting and resetting', () => {
   });
 });
 
+describe('break clock held until the break is on screen', () => {
+  const held = (settings = {}) =>
+    setup({ workMinutes: 1, microBreakSeconds: 60, ...settings }, { holdBreakClock: true });
+
+  test('break time does not count while the break screen is coming up', () => {
+    const ctx = held();
+    ctx.advance(MINUTE);
+    expect(ctx.engine.state).toBe(STATES.MICRO_BREAK);
+    ctx.advance(3 * SECOND);
+    expect(ctx.engine.elapsedMs).toBe(0);
+    expect(ctx.engine.remainingMs).toBe(60 * SECOND);
+  });
+
+  test('the full break runs from the moment it is reported visible', () => {
+    const ctx = held();
+    ctx.advance(MINUTE);
+    ctx.advance(2 * SECOND);
+    expect(ctx.engine.startBreakClock()).toBe(true);
+    ctx.advance(59 * SECOND);
+    expect(ctx.engine.state).toBe(STATES.MICRO_BREAK);
+    ctx.advance(SECOND);
+    expect(ctx.engine.state).toBe(STATES.WORKING);
+  });
+
+  test('a stalled tick before the break shows up is not taken out of it', () => {
+    const ctx = held();
+    ctx.advance(MINUTE);
+    ctx.jump(57 * SECOND);
+    ctx.engine.tick();
+    ctx.engine.startBreakClock();
+    ctx.advance(3 * SECOND);
+    expect(ctx.engine.state).toBe(STATES.MICRO_BREAK);
+    expect(ctx.engine.remainingMs).toBe(57 * SECOND);
+  });
+
+  test('starts on its own after the grace period if never reported', () => {
+    const ctx = setup(
+      { workMinutes: 1, microBreakSeconds: 30 },
+      { holdBreakClock: true, breakClockGraceMs: 10 * SECOND },
+    );
+    ctx.advance(MINUTE);
+    ctx.advance(10 * SECOND);
+    expect(ctx.engine.elapsedMs).toBe(0);
+    ctx.advance(30 * SECOND);
+    expect(ctx.engine.state).toBe(STATES.WORKING);
+  });
+
+  test('startBreakClock does nothing while working or once running', () => {
+    const ctx = held();
+    expect(ctx.engine.startBreakClock()).toBe(false);
+    ctx.advance(MINUTE);
+    expect(ctx.engine.startBreakClock()).toBe(true);
+    expect(ctx.engine.startBreakClock()).toBe(false);
+  });
+
+  test('the next break waits for its own report again', () => {
+    const ctx = held({ microBreakSeconds: 5 });
+    ctx.advance(MINUTE);
+    ctx.engine.startBreakClock();
+    ctx.advance(5 * SECOND);
+    expect(ctx.engine.state).toBe(STATES.WORKING);
+    ctx.advance(MINUTE);
+    ctx.advance(3 * SECOND);
+    expect(ctx.engine.state).toBe(STATES.MICRO_BREAK);
+    expect(ctx.engine.elapsedMs).toBe(0);
+  });
+
+  test('without the option a break counts from the moment it starts', () => {
+    const ctx = setup({ workMinutes: 1, microBreakSeconds: 60 });
+    ctx.advance(MINUTE);
+    ctx.advance(3 * SECOND);
+    expect(ctx.engine.elapsedMs).toBe(3 * SECOND);
+  });
+});
+
 describe('snapshot', () => {
   test('exposes everything the UI needs', () => {
     const ctx = setup();
