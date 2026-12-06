@@ -155,7 +155,43 @@
   );
 
   // ---------------------------------------------------------------------
+  // Way back to the personal site
+  // ---------------------------------------------------------------------
 
+  // The personal site only links here from its Yonder project page, so a
+  // visitor arriving from that origin (outside /yonder/) came from there.
+  // The link back then returns to that page instead of the home page.
+  const HOME_ORIGIN = 'https://claudialbombin.github.io';
+  const HOME_URL = `${HOME_ORIGIN}/#`;
+  const PROJECT_URL = `${HOME_ORIGIN}/#/works/yonder`;
+  const SEEN_KEY = 'yonder-seen-project-page';
+
+  function cameFromProjectPage() {
+    try {
+      const ref = new URL(document.referrer);
+      return ref.origin === HOME_ORIGIN && !ref.pathname.startsWith('/yonder');
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function linkHome() {
+    let seen = cameFromProjectPage();
+    try {
+      if (seen) localStorage.setItem(SEEN_KEY, '1');
+      else seen = localStorage.getItem(SEEN_KEY) === '1';
+    } catch (error) {
+      // Without storage, only the current visit's referrer counts.
+    }
+    const target = seen ? PROJECT_URL : HOME_URL;
+    document.querySelectorAll(`a[href="${HOME_ORIGIN}/"]`).forEach((a) => {
+      a.setAttribute('href', target);
+    });
+  }
+
+  // ---------------------------------------------------------------------
+
+  linkHome();
   const lang = initialLang();
   highlightDownload();
   startBreathing(lang);
