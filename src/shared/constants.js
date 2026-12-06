@@ -39,6 +39,10 @@ const TICK_INTERVAL_MS = 1000;
 // time the machine spent asleep, even if no sleep event was delivered.
 const MAX_TICK_GAP_MS = 60 * 1000;
 
+// If the break screen never reports that it is up, its time starts counting
+// anyway after this long, so a break cannot get stuck.
+const BREAK_CLOCK_GRACE_MS = 10 * 1000;
+
 // Overlay fade duration, shared by the window opacity ramp and the CSS.
 const FADE_MS = 500;
 
@@ -67,6 +71,7 @@ module.exports = {
   SETTING_LIMITS,
   TICK_INTERVAL_MS,
   MAX_TICK_GAP_MS,
+  BREAK_CLOCK_GRACE_MS,
   FADE_MS,
   SKIP_SHORTCUT,
   IPC,
