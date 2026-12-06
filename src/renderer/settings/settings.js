@@ -80,6 +80,19 @@
 
   form.addEventListener('submit', (event) => event.preventDefault());
 
+  // A number field only reports `change` when it loses focus or on Enter.
+  // Closing the window (or switching apps) while still typing would drop
+  // the new value, so take focus away first: that fires `change`, and the
+  // save request leaves before the page goes away.
+  function commitFocusedField() {
+    const active = document.activeElement;
+    if (active && active.form === form && typeof active.blur === 'function') active.blur();
+  }
+
+  window.addEventListener('beforeunload', commitFocusedField);
+  window.addEventListener('pagehide', commitFocusedField);
+  window.addEventListener('blur', commitFocusedField);
+
   resetButton.addEventListener('click', async () => {
     fill(await api.reset());
     flashSaved('Defaults restored');
