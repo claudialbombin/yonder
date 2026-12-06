@@ -1,7 +1,7 @@
 {
   "name": "yonder",
   "productName": "Yonder",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "A quiet desktop companion that pauses your screen on a schedule so your eyes can rest.",
   "main": "src/main/index.js",
   "author": {
