@@ -164,7 +164,6 @@
   const HOME_ORIGIN = 'https://claudialbombin.github.io';
   const HOME_URL = `${HOME_ORIGIN}/#`;
   const PROJECT_URL = `${HOME_ORIGIN}/#/works/yonder`;
-  const SEEN_KEY = 'yonder-seen-project-page';
 
   function cameFromProjectPage() {
     try {
@@ -176,14 +175,8 @@
   }
 
   function linkHome() {
-    let seen = cameFromProjectPage();
-    try {
-      if (seen) localStorage.setItem(SEEN_KEY, '1');
-      else seen = localStorage.getItem(SEEN_KEY) === '1';
-    } catch (error) {
-      // Without storage, only the current visit's referrer counts.
-    }
-    const target = seen ? PROJECT_URL : HOME_URL;
+    // Only the current visit counts: nothing is stored for later ones.
+    const target = cameFromProjectPage() ? PROJECT_URL : HOME_URL;
     document.querySelectorAll(`a[href="${HOME_ORIGIN}/"]`).forEach((a) => {
       a.setAttribute('href', target);
     });
