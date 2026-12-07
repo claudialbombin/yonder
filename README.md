@@ -2,7 +2,7 @@
 
 **Yonder is a quiet desktop app that pauses your screen on a schedule so your eyes get to rest.**
 
-Every 50 minutes it gently takes over the screen for 30 seconds and asks you to look into the distance. Every fourth break is longer: three minutes of guided box breathing.
+Every 50 minutes it gently takes over the screen for a minute and asks you to look into the distance. Every fourth break is longer: five minutes of guided box breathing.
 
 ## Why
 
@@ -10,8 +10,8 @@ Long screen sessions keep your eyes focused at the same short distance for hours
 
 ## Features
 
-- **Micro-breaks.** After each work interval, a 30-second full-screen pause with a soft frosted backdrop and a single prompt: look into the distance.
-- **Box-breathing long breaks.** Every fourth break becomes a three-minute guided breathing exercise (4 seconds in, 4 hold, 4 out, 4 hold) with an animated square to follow.
+- **Micro-breaks.** After each work interval, a one-minute full-screen pause with a soft frosted backdrop and a single prompt: look into the distance.
+- **Box-breathing long breaks.** Every fourth break becomes a five-minute guided breathing exercise (4 seconds in, 4 hold, 4 out, 4 hold) with an animated square to follow.
 - **Lives in the tray.** A small menu bar / system tray icon to pause, resume, take a break now or open the settings. No Dock or taskbar clutter.
 - **Respects your time away.** Sleep and the lock screen do not count as work time.
 - **Configurable timings.** Work interval, break lengths and how often the long break comes around can all be changed.
@@ -22,7 +22,7 @@ Long screen sessions keep your eyes focused at the same short distance for hours
 
 ## Screenshots
 
-<!-- Screenshot: the 30-second micro-break overlay ("Look into the distance.") goes here. -->
+<!-- Screenshot: the one-minute micro-break overlay ("Look into the distance.") goes here. -->
 <!-- Screenshot: the long break with the box-breathing square goes here. -->
 <!-- Screenshot: the tray menu and the preferences window go here. -->
 
@@ -129,8 +129,8 @@ All settings can be changed from the preferences window. They are stored as JSON
 | Key                   | Default | Meaning                                               |
 | --------------------- | ------- | ----------------------------------------------------- |
 | `workMinutes`         | `50`    | Length of a work interval, in minutes                 |
-| `microBreakSeconds`   | `30`    | Length of a short break, in seconds                   |
-| `longBreakMinutes`    | `3`     | Length of a long break, in minutes                    |
+| `microBreakSeconds`   | `60`    | Length of a short break, in seconds                   |
+| `longBreakMinutes`    | `5`     | Length of a long break, in minutes                    |
 | `longBreakEvery`      | `4`     | Every how many work intervals the break is long       |
 | `allowSkip`           | `true`  | Whether the skip shortcut works                       |
 | `skipCooldownMinutes` | `60`    | After a skip, how long before another skip is allowed |
