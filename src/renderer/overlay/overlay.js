@@ -122,7 +122,7 @@
   } else {
     // Opened directly in a browser: show a sample so the page can be styled.
     const sample = new URLSearchParams(window.location.search).get('kind') || 'micro';
-    const ms = sample === 'long' ? 180000 : 30000;
+    const ms = sample === 'long' ? 300000 : 60000;
     show({
       kind: sample,
       durationMs: ms,
