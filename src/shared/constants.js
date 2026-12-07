@@ -15,8 +15,8 @@ const STATES = Object.freeze({
 // timer engine.
 const DEFAULT_SETTINGS = Object.freeze({
   workMinutes: 50,
-  microBreakSeconds: 30,
-  longBreakMinutes: 3,
+  microBreakSeconds: 60,
+  longBreakMinutes: 5,
   longBreakEvery: 4,
   allowSkip: true,
   skipCooldownMinutes: 60,
