@@ -37,15 +37,15 @@ window.TRANSLATIONS = {
     how_work_text:
       'A quiet countdown runs while you use your computer. Sleep and the lock screen do not count.',
     how_micro_title: 'Short break',
-    how_micro_time: '30 sec',
+    how_micro_time: '60 sec',
     how_micro_text:
       'The screen softly frosts over and asks you to look into the distance. Then it fades away on its own.',
     how_long_title: 'Long break',
-    how_long_time: '3 min',
+    how_long_time: '5 min',
     how_long_text: 'Every fourth break becomes a short session of guided box breathing.',
     how_loop: 'Then the cycle starts again',
     diagram_label:
-      'Diagram: 50 minutes of work, then a 30 second break. Every fourth time, the break is a 3 minute breathing exercise instead. Then back to work.',
+      'Diagram: 50 minutes of work, then a 60 second break. Every fourth time, the break is a 5 minute breathing exercise instead. Then back to work.',
     diagram_work: 'Work',
     diagram_micro: 'Short break',
     diagram_long: 'Long break',
@@ -55,10 +55,10 @@ window.TRANSLATIONS = {
     features_title: 'Small, calm and out of the way',
     f_micro_title: 'Micro-breaks',
     f_micro_text:
-      'Thirty seconds to let your eyes refocus on something far away, on every monitor at once.',
+      'A full minute to let your eyes refocus on something far away, on every monitor at once.',
     f_breath_title: 'Box breathing',
     f_breath_text:
-      'A three-minute guided rhythm of four seconds in, hold, out and hold, every fourth break.',
+      'A five-minute guided rhythm of four seconds in, hold, out and hold, every fourth break.',
     f_tray_title: 'Lives in the tray',
     f_tray_text:
       'Pause, resume or take a break now from the menu bar or system tray. No windows to manage.',
@@ -130,16 +130,16 @@ window.TRANSLATIONS = {
     how_work_text:
       'Una cuenta atrás silenciosa avanza mientras usas el ordenador. La suspensión y la pantalla bloqueada no cuentan.',
     how_micro_title: 'Pausa corta',
-    how_micro_time: '30 s',
+    how_micro_time: '60 s',
     how_micro_text:
       'La pantalla se cubre con un suave efecto esmerilado y te invita a mirar a lo lejos. Después desaparece sola.',
     how_long_title: 'Pausa larga',
-    how_long_time: '3 min',
+    how_long_time: '5 min',
     how_long_text:
       'Cada cuarta pausa se convierte en una breve sesión de respiración cuadrada guiada.',
     how_loop: 'Y el ciclo vuelve a empezar',
     diagram_label:
-      'Diagrama: 50 minutos de trabajo y luego una pausa de 30 segundos. Cada cuarta vez, la pausa es un ejercicio de respiración de 3 minutos. Después, de vuelta al trabajo.',
+      'Diagrama: 50 minutos de trabajo y luego una pausa de 60 segundos. Cada cuarta vez, la pausa es un ejercicio de respiración de 5 minutos. Después, de vuelta al trabajo.',
     diagram_work: 'Trabajo',
     diagram_micro: 'Pausa corta',
     diagram_long: 'Pausa larga',
@@ -149,10 +149,10 @@ window.TRANSLATIONS = {
     features_title: 'Pequeña, tranquila y discreta',
     f_micro_title: 'Micropausas',
     f_micro_text:
-      'Treinta segundos para que tus ojos vuelvan a enfocar algo lejano, en todos los monitores a la vez.',
+      'Un minuto entero para que tus ojos vuelvan a enfocar algo lejano, en todos los monitores a la vez.',
     f_breath_title: 'Respiración cuadrada',
     f_breath_text:
-      'Un ritmo guiado de tres minutos: cuatro segundos para inspirar, mantener, espirar y mantener, cada cuarta pausa.',
+      'Un ritmo guiado de cinco minutos: cuatro segundos para inspirar, mantener, espirar y mantener, cada cuarta pausa.',
     f_tray_title: 'Vive en la bandeja',
     f_tray_text:
       'Pausa, reanuda o descansa ahora desde la barra de menús o la bandeja del sistema. Sin ventanas que gestionar.',
