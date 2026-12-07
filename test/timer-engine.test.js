@@ -42,8 +42,8 @@ describe('defaults', () => {
     expect(engine.state).toBe(STATES.WORKING);
     expect(engine.cycle).toBe(0);
     expect(engine.durationMs).toBe(50 * MINUTE);
-    expect(engine.durationFor(STATES.MICRO_BREAK)).toBe(30 * SECOND);
-    expect(engine.durationFor(STATES.LONG_BREAK)).toBe(3 * MINUTE);
+    expect(engine.durationFor(STATES.MICRO_BREAK)).toBe(60 * SECOND);
+    expect(engine.durationFor(STATES.LONG_BREAK)).toBe(5 * MINUTE);
     expect(engine.settings.longBreakEvery).toBe(4);
   });
 
@@ -65,7 +65,7 @@ describe('work to micro-break', () => {
     expect(ctx.engine.remainingMs).toBe(SECOND);
   });
 
-  test('enters a 30 second micro-break after 50 minutes', () => {
+  test('enters a 60 second micro-break after 50 minutes', () => {
     const ctx = setup();
     const onStart = jest.fn();
     ctx.engine.on('break-start', onStart);
@@ -74,7 +74,7 @@ describe('work to micro-break', () => {
 
     expect(ctx.engine.state).toBe(STATES.MICRO_BREAK);
     expect(ctx.engine.cycle).toBe(1);
-    expect(ctx.engine.durationMs).toBe(30 * SECOND);
+    expect(ctx.engine.durationMs).toBe(60 * SECOND);
     expect(onStart).toHaveBeenCalledTimes(1);
     expect(onStart.mock.calls[0][0].state).toBe(STATES.MICRO_BREAK);
   });
@@ -85,7 +85,7 @@ describe('work to micro-break', () => {
     ctx.engine.on('break-end', onEnd);
 
     ctx.advance(50 * MINUTE);
-    ctx.advance(30 * SECOND);
+    ctx.advance(60 * SECOND);
 
     expect(ctx.engine.state).toBe(STATES.WORKING);
     expect(ctx.engine.elapsedMs).toBe(0);
@@ -113,14 +113,14 @@ describe('long break every 4th cycle', () => {
     ctx.advance(50 * MINUTE);
     expect(ctx.engine.state).toBe(STATES.LONG_BREAK);
     expect(ctx.engine.cycle).toBe(4);
-    expect(ctx.engine.durationMs).toBe(3 * MINUTE);
+    expect(ctx.engine.durationMs).toBe(5 * MINUTE);
   });
 
   test('the long break lasts its full duration', () => {
     const ctx = setup();
     for (let i = 0; i < 3; i++) completeCycle(ctx);
     ctx.advance(50 * MINUTE);
-    ctx.advance(3 * MINUTE - SECOND);
+    ctx.advance(5 * MINUTE - SECOND);
     expect(ctx.engine.state).toBe(STATES.LONG_BREAK);
     ctx.advance(SECOND);
     expect(ctx.engine.state).toBe(STATES.WORKING);

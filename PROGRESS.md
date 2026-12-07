@@ -13,9 +13,10 @@ One line per completed step, newest last.
 - Step 8, QA and polish: workflow actions moved off the deprecated Node 20 runtime; tests, lint, start and dist checked (#9)
 - Follow-up, 1.0.1: a Quit button in the preferences, a Dock icon while they are open, and reopening the app brings them up, for when the menu bar icon is hidden (#10)
 - Follow-up, 1.0.2: a value typed in the preferences is kept when the window closes (#14), and a break's time starts once it is fully on screen (#15)
+- Follow-up, 1.1.0: the default short break is now 60 seconds and the default long break 5 minutes, in the app, README and site
 
 ## Summary
 
-All nine steps are merged. Yonder runs from the tray or menu bar, pauses the screen for 30 seconds after every 50 minutes of work, and turns every fourth break into three minutes of guided box breathing. Sleep and the lock screen do not count as work time, and every timing can be changed in the preferences. The 57 unit tests pass, and lint and formatting are clean. CI builds the macOS universal dmg, the Windows installer, and the Linux AppImage, deb and rpm. A `v*` tag publishes them as a release. The README covers installing on each OS and building from source, and the site in `docs/` is served by GitHub Pages with an EN/ES switch.
+All nine steps are merged. Yonder runs from the tray or menu bar, pauses the screen for 60 seconds after every 50 minutes of work, and turns every fourth break into five minutes of guided box breathing. Sleep and the lock screen do not count as work time, and every timing can be changed in the preferences. The 57 unit tests pass, and lint and formatting are clean. CI builds the macOS universal dmg, the Windows installer, and the Linux AppImage, deb and rpm. A `v*` tag publishes them as a release. The README covers installing on each OS and building from source, and the site in `docs/` is served by GitHub Pages with an EN/ES switch.
 
 Not yet verified by hand: the Windows and Linux builds were produced but not run on a real machine, and launch at login was only checked on macOS. To see a break quickly, start the app with `YONDER_WORK_SECONDS=10 npm start`.
