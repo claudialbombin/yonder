@@ -14,6 +14,7 @@ One line per completed step, newest last.
 - Follow-up, 1.0.1: a Quit button in the preferences, a Dock icon while they are open, and reopening the app brings them up, for when the menu bar icon is hidden (#10)
 - Follow-up, 1.0.2: a value typed in the preferences is kept when the window closes (#14), and a break's time starts once it is fully on screen (#15)
 - Follow-up, 1.1.0: the default short break is now 60 seconds and the default long break 5 minutes, in the app, README and site
+- Follow-up, site: stronger text contrast, keyboard and reduced-motion support, link preview image, privacy note, a 404 page, and corrected macOS requirements and first-launch steps (#17)
 
 ## Summary
 
