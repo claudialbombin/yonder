@@ -57,7 +57,8 @@
       labelEl: document.getElementById('phase-label'),
       labels: phaseLabels(lang),
     });
-    breathing.start();
+    // Without start() the square is drawn but stays still.
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) breathing.start();
   }
 
   // ---------------------------------------------------------------------

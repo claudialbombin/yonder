@@ -10,15 +10,27 @@
       content="A quiet desktop app that pauses your screen on a schedule so your eyes get to rest. Free, private, for macOS, Windows and Linux."
     />
     <meta name="theme-color" content="#eef3f0" />
+    <link rel="canonical" href="https://claudialbombin.github.io/yonder/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://claudialbombin.github.io/yonder/" />
     <meta property="og:title" content="Yonder" />
     <meta
       property="og:description"
       content="A quiet desktop app that pauses your screen on a schedule so your eyes get to rest."
     />
+    <meta
+      property="og:image"
+      content="https://claudialbombin.github.io/yonder/assets/og-image.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Yonder: Look up. Look far. Breathe." />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="stylesheet" href="assets/style.css" />
   </head>
   <body>
+    <a class="skip-link" href="#top" data-i18n="skip_link">Skip to content</a>
     <header class="site-header">
       <div class="wrap header-inner">
         <a class="home" href="https://claudialbombin.github.io/" data-i18n="nav_home"
@@ -42,7 +54,7 @@
       </div>
     </header>
 
-    <main id="top">
+    <main id="top" tabindex="-1">
       <!-- Hero -->
       <section class="hero">
         <div class="wrap hero-inner">
@@ -308,7 +320,7 @@
               <p class="badge" data-i18n="download_recommended">For this device</p>
               <h3 data-i18n="dl_mac_title">macOS</h3>
               <p data-i18n="dl_mac_detail">
-                Universal app for Apple Silicon and Intel. macOS 12 or later.
+                Universal app for Apple Silicon and Intel. macOS 13 or later.
               </p>
               <div class="download-buttons">
                 <a
@@ -319,7 +331,8 @@
                 >
               </div>
               <p class="small muted" data-i18n="dl_mac_note">
-                First launch: right-click the app and choose Open.
+                If macOS blocks the first launch, go to System Settings &gt; Privacy &amp; Security
+                and choose Open Anyway.
               </p>
             </article>
 
@@ -390,6 +403,10 @@
           <a href="https://github.com/claudialbombin/yonder" data-i18n="footer_source"
             >Source code on GitHub</a
           >
+        </p>
+        <p class="small muted" data-i18n="footer_privacy">
+          This site uses no cookies or analytics. It only remembers your language, in your browser.
+          GitHub hosts it and may log visitor IP addresses for security.
         </p>
         <p class="small muted">
           <span data-i18n="footer_made">Made by</span>

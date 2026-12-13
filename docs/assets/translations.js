@@ -8,6 +8,12 @@ window.TRANSLATIONS = {
     meta_description:
       'A quiet desktop app that pauses your screen on a schedule so your eyes get to rest. Free, private, for macOS, Windows and Linux.',
 
+    notfound_meta_title: 'Page not found - Yonder',
+    notfound_title: 'Nothing to see here.',
+    notfound_text: 'This page does not exist. A good moment to look into the distance.',
+    notfound_button: 'Back to Yonder',
+
+    skip_link: 'Skip to content',
     nav_how: 'How it works',
     nav_features: 'Features',
     nav_download: 'Download',
@@ -75,9 +81,10 @@ window.TRANSLATIONS = {
     download_lead: 'Free for macOS, Windows and Linux.',
     download_recommended: 'For this device',
     dl_mac_title: 'macOS',
-    dl_mac_detail: 'Universal app for Apple Silicon and Intel. macOS 12 or later.',
+    dl_mac_detail: 'Universal app for Apple Silicon and Intel. macOS 13 or later.',
     dl_mac_button: 'Download .dmg',
-    dl_mac_note: 'First launch: right-click the app and choose Open.',
+    dl_mac_note:
+      'If macOS blocks the first launch, go to System Settings > Privacy & Security and choose Open Anyway.',
     dl_win_title: 'Windows',
     dl_win_detail: 'Installer for 64-bit Windows 10 and 11.',
     dl_win_button: 'Download .exe',
@@ -92,6 +99,8 @@ window.TRANSLATIONS = {
 
     footer_license: 'Released under the MIT License.',
     footer_source: 'Source code on GitHub',
+    footer_privacy:
+      'This site uses no cookies or analytics. It only remembers your language, in your browser. GitHub hosts it and may log visitor IP addresses for security.',
     footer_made: 'Made by',
     footer_rest: 'Now, look out of the window for a moment.',
   },
@@ -101,6 +110,12 @@ window.TRANSLATIONS = {
     meta_description:
       'Una aplicación de escritorio tranquila que pausa tu pantalla cada cierto tiempo para que tus ojos descansen. Gratis, privada, para macOS, Windows y Linux.',
 
+    notfound_meta_title: 'Página no encontrada - Yonder',
+    notfound_title: 'Aquí no hay nada que ver.',
+    notfound_text: 'Esta página no existe. Buen momento para mirar a lo lejos.',
+    notfound_button: 'Volver a Yonder',
+
+    skip_link: 'Saltar al contenido',
     nav_how: 'Cómo funciona',
     nav_features: 'Funciones',
     nav_download: 'Descargar',
@@ -169,9 +184,10 @@ window.TRANSLATIONS = {
     download_lead: 'Gratis para macOS, Windows y Linux.',
     download_recommended: 'Para este equipo',
     dl_mac_title: 'macOS',
-    dl_mac_detail: 'App universal para Apple Silicon e Intel. macOS 12 o posterior.',
+    dl_mac_detail: 'App universal para Apple Silicon e Intel. macOS 13 o posterior.',
     dl_mac_button: 'Descargar .dmg',
-    dl_mac_note: 'Primer arranque: haz clic derecho en la app y elige Abrir.',
+    dl_mac_note:
+      'Si macOS bloquea el primer arranque, ve a Ajustes del Sistema > Privacidad y seguridad y elige Abrir igualmente.',
     dl_win_title: 'Windows',
     dl_win_detail: 'Instalador para Windows 10 y 11 de 64 bits.',
     dl_win_button: 'Descargar .exe',
@@ -187,6 +203,8 @@ window.TRANSLATIONS = {
 
     footer_license: 'Publicada bajo la licencia MIT.',
     footer_source: 'Código fuente en GitHub',
+    footer_privacy:
+      'Esta web no usa cookies ni analíticas. Solo recuerda tu idioma, en tu navegador. Está alojada en GitHub, que puede registrar la dirección IP de las visitas por seguridad.',
     footer_made: 'Hecho por',
     footer_rest: 'Ahora, mira por la ventana un momento.',
   },
