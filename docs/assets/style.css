@@ -5,11 +5,12 @@
   --bg-tint: #e9f0ed;
   --surface: #fafbf9;
   --ink: #2a3a37;
-  --ink-soft: #5b6e69;
-  --ink-faint: #8b9b96;
+  --ink-soft: #52645f;
+  --ink-faint: #5b6e69;
+  --edge: #8b9b96;
   --line: #d9e4df;
   --sage: #5f9a8f;
-  --sage-deep: #457d74;
+  --sage-deep: #3b6f67;
   --sage-soft: #d5e8e1;
   --mist: #8fb1c2;
   --mist-soft: #dde9ef;
@@ -166,6 +167,10 @@ p {
   font-size: 0.85rem;
 }
 
+.lang-end {
+  margin-left: auto;
+}
+
 .lang button {
   padding: 4px 6px;
   border: 0;
@@ -183,10 +188,25 @@ p {
   font-weight: 600;
 }
 
-.lang button:focus-visible,
-.button:focus-visible {
-  outline: 2px solid var(--sage);
-  outline-offset: 2px;
+:focus-visible {
+  outline: 2px solid var(--sage-deep);
+  outline-offset: 3px;
+}
+
+/* Only visible once it has keyboard focus */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 20;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--surface);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
 }
 
 /* Buttons ------------------------------------------------------------- */
@@ -217,7 +237,7 @@ p {
 }
 
 .button-primary:hover {
-  background: #3b6f67;
+  background: #335f58;
 }
 
 .button-secondary {
@@ -329,7 +349,7 @@ p {
 
 .breathing-card figcaption {
   margin-top: 6px;
-  color: rgba(238, 244, 242, 0.55);
+  color: rgba(238, 244, 242, 0.75);
 }
 
 /* Sections ------------------------------------------------------------ */
@@ -398,7 +418,7 @@ p {
 
 .edge {
   fill: none;
-  stroke: var(--ink-faint);
+  stroke: var(--edge);
   stroke-width: 1.5;
 }
 
@@ -407,7 +427,7 @@ p {
 }
 
 .arrow-head {
-  stroke: var(--ink-faint);
+  stroke: var(--edge);
   stroke-width: 1.5;
 }
 
@@ -552,6 +572,19 @@ p {
   color: var(--sage-deep);
 }
 
+/* Page not found ------------------------------------------------------- */
+
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-height: 60vh;
+  padding-block: 72px;
+  text-align: center;
+}
+
 /* Footer -------------------------------------------------------------- */
 
 .site-footer {
@@ -612,6 +645,12 @@ p {
     opacity: 1;
     transform: none;
   }
+
+  /* The drawing stays still, so there is no dot to follow */
+  .phase-label,
+  .breathing-card figcaption {
+    display: none;
+  }
 }
 
 /* Responsive ---------------------------------------------------------- */
@@ -664,5 +703,11 @@ p {
 
   body {
     font-size: 16px;
+  }
+}
+
+@media (max-width: 400px) {
+  .brand span {
+    display: none;
   }
 }
