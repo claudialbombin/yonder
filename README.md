@@ -35,8 +35,8 @@ Download the installer for your system from the [latest release](https://github.
 1. Download [Yonder-mac-universal.dmg](https://github.com/claudialbombin/yonder/releases/latest/download/Yonder-mac-universal.dmg). It runs natively on both Apple Silicon and Intel Macs.
 2. Open the disk image and drag **Yonder** into **Applications**.
 3. Yonder is not yet signed with an Apple Developer certificate or notarized, so Gatekeeper will stop the first launch. To open it anyway:
-   - In Finder, **right-click** (or Control-click) Yonder in Applications and choose **Open**, then confirm with **Open**.
-   - On recent macOS versions you may instead need to try opening it once, then go to **System Settings > Privacy & Security** and click **Open Anyway** next to the message about Yonder.
+   - Try opening it once, then go to **System Settings > Privacy & Security** and click **Open Anyway** next to the message about Yonder.
+   - On macOS 14 and earlier you can instead **right-click** (or Control-click) Yonder in Applications, choose **Open**, and confirm with **Open**.
    - Alternatively, from Terminal: `xattr -dr com.apple.quarantine /Applications/Yonder.app`
 
    You only need to do this once.
