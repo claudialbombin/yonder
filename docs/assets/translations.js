@@ -101,6 +101,9 @@ window.TRANSLATIONS = {
     footer_source: 'Source code on GitHub',
     footer_privacy:
       'This site uses no cookies or analytics. It only remembers your language, in your browser. GitHub hosts it and may log visitor IP addresses for security.',
+    footer_privacy_link: 'Privacy',
+    footer_terms: 'Terms',
+    footer_legal: 'Legal notice',
     footer_made: 'Made by',
     footer_rest: 'Now, look out of the window for a moment.',
   },
@@ -205,6 +208,9 @@ window.TRANSLATIONS = {
     footer_source: 'Código fuente en GitHub',
     footer_privacy:
       'Esta web no usa cookies ni analíticas. Solo recuerda tu idioma, en tu navegador. Está alojada en GitHub, que puede registrar la dirección IP de las visitas por seguridad.',
+    footer_privacy_link: 'Privacidad',
+    footer_terms: 'Términos',
+    footer_legal: 'Aviso legal',
     footer_made: 'Hecho por',
     footer_rest: 'Ahora, mira por la ventana un momento.',
   },

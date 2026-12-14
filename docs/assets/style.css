@@ -172,7 +172,7 @@ p {
 }
 
 .lang button {
-  padding: 4px 6px;
+  padding: 8px 10px;
   border: 0;
   border-radius: 6px;
   background: none;
@@ -570,6 +570,27 @@ p {
 .download-card:not(.is-recommended) .button-primary {
   background: var(--sage-soft);
   color: var(--sage-deep);
+}
+
+/* Legal pages --------------------------------------------------------- */
+
+.legal {
+  max-width: 720px;
+  padding-block: 64px 96px;
+}
+
+.legal h2 {
+  margin-top: 40px;
+  font-size: 1.4rem;
+  font-weight: 400;
+}
+
+.legal p {
+  margin-top: 14px;
+}
+
+.legal .button {
+  margin-top: 32px;
 }
 
 /* Page not found ------------------------------------------------------- */
